@@ -26,6 +26,28 @@ namespace var
     int Loco = 1;
     int Rlco;
 }
+void Hello();
+void Response();
+void foo();
+void nIn();
+//The main function
+int main()
+{
+    using namespace var;
+    nIn();
+    //this just calls Hello() and Response() by incrementing Loco until it reaches the value of Rlco, which is set by the previous function call.
+    //included is Response() to add a bit of randomness and fun to the program.
+    while(Loco <= Rlco)
+    {
+        Hello();
+        Response();
+        sleep_for(seconds(2));
+    }
+    foo();
+    sleep_for(seconds(2));
+    cin.get();
+    return 0;
+}
 //Function of fun and whimsy
 void foo()
 {
@@ -114,22 +136,3 @@ void nIn()
         }
     }
 } 
-
-//The main function
-int main()
-{
-    using namespace var;
-    nIn();
-    //this just calls Hello() and Response() by incrementing Loco until it reaches the value of Rlco, which is set by the previous function call.
-    //included is Response() to add a bit of randomness and fun to the program.
-    while(Loco <= Rlco)
-    {
-        Hello();
-        Response();
-        sleep_for(seconds(2));
-    }
-    foo();
-    sleep_for(seconds(2));
-    cin.get();
-    return 0;
-}
