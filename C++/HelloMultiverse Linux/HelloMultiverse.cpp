@@ -130,5 +130,6 @@ int main()
     }
     foo();
     sleep_for(seconds(2));
+    cin.get();
     return 0;
 }
