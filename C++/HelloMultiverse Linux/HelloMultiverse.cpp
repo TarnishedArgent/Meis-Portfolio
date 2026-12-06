@@ -16,6 +16,8 @@ by writing the majority of the logic inside functions to keep main() clean and s
 
 //just for convenience
 using namespace std;
+using namespace std::this_thread;
+using namespace std::chrono;
 
 //variable declarations
     int Loco = 1;
@@ -36,12 +38,12 @@ void Hello()
 {
         cout << "Saying hi to World " << Loco << endl;
         Loco = Loco + 1;
-        this_thread::sleep_for(std::chrono::seconds(2));
+        sleep_for(seconds(2));
 }
 void Response()
 {
     cout << "Did they respond? " << endl;
-    this_thread::sleep_for(std::chrono::seconds(2));
+    sleep_for(seconds(2));
     random_device seed;
     mt19937 generator(seed()); // random-number engine
     uniform_int_distribution<int> range(1, 5);
@@ -88,11 +90,11 @@ int main()
     {
         Hello();
         Response();
-        this_thread::sleep_for(std::chrono::seconds(2));
+        sleep_for(seconds(2));
     }
     //this just clears the screen and calls foo() for fun and whimsy, then waits 2 seconds before exiting.
     system("clear");    
     foo();
-    this_thread::sleep_for(std::chrono::seconds(2));
+    sleep_for(seconds(2));
     return 0;
 }
