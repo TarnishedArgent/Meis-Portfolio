@@ -17,6 +17,10 @@ by writing the majority of the logic inside functions to keep main() clean and s
 #include <stdexcept>
 
 //just for convenience
+
+/*(Yes I know this is bad practice.)
+       "using namespace std;"
+*/
 using namespace std;
 using namespace std::this_thread;
 using namespace std::chrono;
@@ -26,10 +30,15 @@ namespace var
     int Loco = 1;
     int Rlco;
 }
+
 void Hello();
+
 void Response();
+
 void foo();
+
 void nIn();
+
 //The main function
 int main()
 {
@@ -48,12 +57,14 @@ int main()
     cin.get();
     return 0;
 }
+
 //Function of fun and whimsy
 void foo()
 {
     cout << "Functions are fun right?" << endl;
     cout << "Gotta love it B)" << endl;
 }
+
 //Function that says hi
 void Hello()
 {
@@ -63,6 +74,7 @@ void Hello()
         Loco = Loco + 1;
         sleep_for(seconds(2));
 }
+
 void Response()
 {
     cout << "Did they respond? " << endl;
@@ -95,7 +107,8 @@ void Response()
             cout << " " << endl;
             break;
     }
-}    
+}
+
 //Prompt user for input
 void nIn()
 {
