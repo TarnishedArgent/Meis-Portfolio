@@ -42,9 +42,9 @@ void Response()
 {
     cout << "Did they respond? " << endl;
     this_thread::sleep_for(std::chrono::seconds(2));
-    std::random_device seed;
-    std::mt19937 generator(seed()); // random-number engine
-    std::uniform_int_distribution<int> range(1, 5);
+    random_device seed;
+    mt19937 generator(seed()); // random-number engine
+    uniform_int_distribution<int> range(1, 5);
     int result = range(generator);
     switch(result)
     {
