@@ -13,36 +13,38 @@ by writing the majority of the logic inside functions to keep main() clean and s
 #include <thread>
 #include <cstdlib>
 #include <random>
+#include <limits>
+#include <stdexcept>
 
 //just for convenience
 using namespace std;
 using namespace std::this_thread;
 using namespace std::chrono;
 
-//variable declarations
+namespace var
+{
     int Loco = 1;
-
     int Rlco;
-
-    int answer;
-
-    bool ask = true;
-
+}
 //Function of fun and whimsy
 void foo()
 {
     cout << "Functions are fun right?" << endl;
+    cout << "Gotta love it B)" << endl;
 }
 //Function that says hi
 void Hello()
 {
+    using namespace var;
         cout << "Saying hi to World " << Loco << endl;
+        cout << " " << endl;
         Loco = Loco + 1;
         sleep_for(seconds(2));
 }
 void Response()
 {
     cout << "Did they respond? " << endl;
+    cout << " " << endl;
     sleep_for(seconds(2));
     random_device seed;
     mt19937 generator(seed()); // random-number engine
@@ -52,37 +54,71 @@ void Response()
     {
         case 1:
             cout << "Yes! They said hi back!" << endl;
+            cout << " " << endl;
             break;
         case 2:
             cout << "Nope, they didn't respond." << endl;
+            cout << " " << endl;
             break;
         case 3:
             cout << "They responded with a wave!" << endl;
+            cout << " " << endl;
             break;
         case 4:
             cout << "They responded with a smile!" << endl;
+            cout << " " << endl;
             break;
         case 5:
             cout << "They responded with a frown." << endl;
+            cout << " " << endl;
             break;
     }
 }    
 //Prompt user for input
 void nIn()
 {
-    while(ask == true)
+    using namespace var;
+    bool ask = true;
+    while(ask)
     {
-        cout << "How many worlds do you want to say hi to? :) " << endl;
-        cout << "Input Number: ";
-        cin >> answer;
-        Rlco = answer;
-        ask = false;
+        try
+        {
+            int answer;
+            cout << "How many worlds do you want to say hi to? :) " << endl;
+            cout << " " << endl;
+            cout << "Input Number: ";
+            cin >> answer;
+
+            if (cin.fail())
+            {
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                throw runtime_error("Please enter a number.");
+            }
+
+            if (answer < 1)
+            {
+                throw invalid_argument("Please enter a number greater than zero.");
+            }
+
+            Rlco = answer;
+            ask = false;
+        }
+        catch (const invalid_argument& error)
+        {
+            cout << "Error: " << error.what() << endl;
+        }
+        catch (const runtime_error& error)
+        {
+            cout << "Error: " << error.what() << endl;
+        }
     }
 } 
 
 //The main function
 int main()
 {
+    using namespace var;
     nIn();
     //this just calls Hello() and Response() by incrementing Loco until it reaches the value of Rlco, which is set by the previous function call.
     //included is Response() to add a bit of randomness and fun to the program.
@@ -92,8 +128,6 @@ int main()
         Response();
         sleep_for(seconds(2));
     }
-    //this just clears the screen and calls foo() for fun and whimsy, then waits 2 seconds before exiting.
-    system("clear");    
     foo();
     sleep_for(seconds(2));
     return 0;
