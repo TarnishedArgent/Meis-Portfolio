@@ -32,7 +32,7 @@ class HM {
     HM() {
     Loco = 1;
     Rlco = 0;
-    SucStatus = 0;
+    SucStatus = 1;
 }
 
 //Function of fun and whimsy
