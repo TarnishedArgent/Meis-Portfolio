@@ -11,6 +11,6 @@ Languages of Interest
 - C++
 - C# (As I want to develop my own games and mods in/for Unity)
 
-- Java (As I want to develop my own mods form the game)
+- Java (As I want to develop my own mods for the game)
 - Javascript
 - Lua
